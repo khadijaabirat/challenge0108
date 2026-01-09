@@ -5,32 +5,37 @@ class LibraryService{
      public function __construct(){
         $this->bookrepo= new BookRepository();
      }
+     public function getAllBooks():array{
+        return $this->bookrepo->getAllBooks();
+     }
      public function addBook(Book $book){
-        if($book->gettitle() && $book->getprice()>=0 && $book->gettstock()>=0){
-            return $bookrepo->saveBook(Book $book);
-
+        if(emty($book->gettitle()) && $book->getprice()>=0 && $book->getstock()>=0){
+              throw new exception("le titre est obligatoire")
+          
         } else {
-            return false;
+           
+           return $this->bookrepo->saveBook($book);
+
         }
      }
      public function updateBook(Book $book){
-        if($book->gettitle() && $book->getprice()>=0 && $book->gettstock()>=0){
-            return $bookrepo->updateBook(Book $book);
+        if(emty($book->gettitle()) $book->getprice()>=0 && $book->getstock()>=0){
+            return $this->bookrepo->updateBook($book);
         } else {
             return false;
         }
      }
      public function deleteBook(string $title){
         
-        $bookrepo->findBookByTitle(string $title);
-          if($bookrepo)
+       $book= $this->bookrepo->findBookByTitle($title);
+          if($book)
           {
-$bookrepo->deleteBook($bookrepo);
+         $this->bookrepo->deleteBook($book->gettitle());
           }
- else {
+         else {
             return false;
         }
      }
-     
+
 
 }

@@ -5,12 +5,13 @@ protected string $name;
 
  
 public function __construct(
+    ?int $idAuthor,
  string $name)
  {
-
+ $this->idAuthor=$idAuthor;
  $this->name=$name;
  }
-public function getidAuthor():int{
+public function getidAuthor():?int{
    return $this->idAuthor;
 }
 public function getname():string{
@@ -19,10 +20,10 @@ public function getname():string{
 
 
 
-public function setidAuthor($idAuthor):void{
+public function setidAuthor(int $idAuthor):void{
     $this->idAuthor=$idAuthor;
 }
-public function settitle($name):void{
+public function setname(string $name):void{
     $this->name=$name;
 }
 

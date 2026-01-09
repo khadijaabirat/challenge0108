@@ -2,30 +2,31 @@
 class Book {
 protected ?int $idBook;
 protected string $title;
-protected Author $author_id;
+protected Author $author;
 protected float $price;
 protected int $stock;
  
 public function __construct(
+    ?int $idBook,
  string $title,
- Author $author_id,
+ Author $author,
  float $price,
  int $stock)
  {
-
+$this->idBook=$idBook;
  $this->title=$title;
- $this->author_id=$author_id;
+ $this->author=$author;
  $this->price=$price;
  $this->stock=$stock;
  }
-public function getidBook():int{
+public function getidBook():?int{
    return $this->idBook;
 }
 public function gettitle():string{
    return $this->title;
 }
-public function getauthor_id():Author{
-   return $this->author_id;
+public function getauthor():Author{
+   return $this->author;
 }
 public function getprice():float{
    return $this->price;
@@ -42,8 +43,8 @@ public function setidBook($idBook):void{
 public function settitle($title):void {
     $this->title=$title;
 }
-public function setauthor_id($author_id):void{
-    $this->author_id=$author_id;
+public function setauthor($author):void{
+    $this->author=$author;
 }
 public function setprice($price):void{
     $this->price=$price;

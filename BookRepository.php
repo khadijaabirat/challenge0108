@@ -11,12 +11,12 @@ $this->pdo = Database::getConnection();
 
 }
     public function getAllBooks():array{
-        $stmt=$this->pdo->query("select * from books");
+        $stmt=$this->pdo->query("select * from books  inner join authors where author_id=idAuthor ");
         $books=[];
         
         while($row=$stmt->fetch())
-        {
-            $Book=new Book($row['idBook'],$row['title'],$row['author'],$row['price'],$row['stock']);
+        {   $author = new Author($row['idAuthor'],$row['name']);  
+            $Book=new Book($row['idBook'],$row['title'],$author,$row['price'],$row['stock']);
             $Book->setId($row['idBook']);
             $books[]=$Book;
 
@@ -25,36 +25,28 @@ $this->pdo = Database::getConnection();
     }
 
     public function findBookByTitle(string $title){
-        $stmt=$this->pdo->prepare("select * from books where title=:tilte");
+        $stmt=$this->pdo->prepare("select * from books  inner join authors where author_id=idAuthor where title=:title");
         $stmt->execute(['title'=>$title]);
         $row=$stmt->fetch();
 
         if($row)
         {
-            return    $Book=new Book($row['idBook'],$row['title'],$row['author_id'],$row['price'],$row['stock']);
-            $Book->setId($row['idBook']);
+            
+            $author = new Author($row['idAuthor'],$row['name']); 
+            $Book=new Book($row['idBook'],$row['title'],$author,$row['price'],$row['stock']);
+            return $Book;
         }
         else {
             return null;
         }
     }
 
-    
-function display_books($books) {
-    foreach ($books as $book) {
-        echo "{$book['title']} by {$book['author']} - {$book['price']} (Stock: {$book['stock']})\n";
-    }
-}
-
-
-
-
-     public function saveBook(Book $book){
+    public function saveBook(Book $book){
     $stmt=$this->pdo->prepare("insert into books(title,author_id,price,stock)
     values(:title,:author_id,:price,:stock)");
     $stmt->execute([
                     'title'=>$book->gettitle(),
-                    'author_id'=>$book->getauthor_id(),
+                    'author_id'=>$book->getauthor()->getidAuthor(),
                     'price' => $book->getprice(),
                     'stock' => $book->getstock()
                     ]);                 
@@ -64,15 +56,15 @@ public function updateBook(Book $book):bool{
     $stmt=$this->pdo->prepare("update books set title=:title,author_id=:author_id,price=:price,stock=:stock where idBook=:idBook");
     return $stmt->execute([
                     'title'=>$book->gettitle(),
-                    'author_id'=>$book->getidAuthor(),
+                    'author_id'=>$book->getauthor()->getidAuthor(),
                     'price' => $book->getprice(),
                     'stock' => $book->getstock()
                     ]);                 
 }
 
-public function deleteBook($idBook):bool{
-$stmt=$this->pdo->prepare("delete from books where idBook=:idBook");
-return $stmt->execute(['idBook'=>$idBook]);
+public function deleteBook($titleBook):bool{
+$stmt=$this->pdo->prepare("delete from books where title=:title");
+return $stmt->execute(['title'=>$title]);
 }
 
 }
